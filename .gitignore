@@ -1,0 +1,30 @@
+# OS files
+.DS_Store
+*.swp
+*.swo
+*~
+Thumbs.db
+.Spotlight-V100
+.Trashes
+
+# IDE & Editors (except .vscode for team settings)
+.idea/
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.project
+.classpath
+.settings/
+
+# Logs (root level)
+logs/
+*.log
+
+# Environment (root level)
+.env
+
+# Misc
+.turbo

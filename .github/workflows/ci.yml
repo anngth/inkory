@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: inkory_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DATABASE_HOST: localhost
+      DATABASE_PORT: "5432"
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: postgres
+      DATABASE_NAME: inkory_ci
+      JWT_SECRET: ci-only-secret-not-for-production-0123456789abcdef
+      JWT_EXPIRES_IN: 7d
+      # "test" runs the TypeORM migrations on startup (no synchronize)
+      NODE_ENV: test
+      PORT: "3000"
+      FRONTEND_URL: http://localhost:5173
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npx eslint "{src,test}/**/*.ts"
+      - run: npm run build
+      - run: npm test
+      - name: Start API (applies migrations)
+        run: |
+          node dist/main > api.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:3000/articles >/dev/null && exit 0; sleep 1; done
+          cat api.log; exit 1
+      # default rate limits stay on so the security suite can verify 429s;
+      # the runner waits one window before that suite
+      - name: API smoke suites (functional, concurrency, security)
+        run: npm run test:e2e
+      - name: API log
+        if: failure()
+        run: cat api.log
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

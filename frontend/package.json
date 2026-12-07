@@ -1,0 +1,70 @@
+{
+  "name": "inkory-frontend",
+  "version": "0.1.0",
+  "description": "vinext (Next.js App Router on Vite) frontend for the Inkory blogging platform",
+  "author": "Heimer and Inkory contributors",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "homepage": "https://github.com/anngth/inkory#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anngth/inkory.git",
+    "directory": "frontend"
+  },
+  "bugs": {
+    "url": "https://github.com/anngth/inkory/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "tsc --noEmit && vite build",
+    "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\"",
+    "start": "vinext start",
+    "start:standalone": "node dist/standalone/server.js"
+  },
+  "dependencies": {
+    "axios": "^1.20.0",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.1.0",
+    "lucide-react": "^1.17.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.54.2",
+    "react-markdown": "^10.1.0",
+    "react-server-dom-webpack": "^19.3.1",
+    "react-syntax-highlighter": "^16.1.1",
+    "remark-gfm": "^4.0.0",
+    "tailwind-merge": "^3.6.0",
+    "vinext": "^1.4.7",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "@vitejs/plugin-react": "^6.0.2",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^16.5.0",
+    "postcss": "^8.5.25",
+    "prettier": "^3.8.3",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.7.2",
+    "vite": "^8.3.4"
+  },
+  "overrides": {
+    "zod@>=4.0.0 <4.6.6": "4.6.6",
+    "fflate@>=0.7.0 <0.7.5": "0.7.5",
+    "minimatch@>=10.0.0 <11.0.10": "11.0.10"
+  }
+}
