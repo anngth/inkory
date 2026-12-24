@@ -27,7 +27,7 @@
     "start:standalone": "node dist/standalone/server.js"
   },
   "dependencies": {
-    "axios": "^1.20.0",
+    "axios": "^1.22.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "lucide-react": "^1.17.0",
